@@ -131,7 +131,8 @@
 <div class="reset"><button id="resetBtn">重新勾选（清空今天的勾选）</button></div>
 <div class="footer">买一样，点一下 ✓ · 状态自动保存</div>
 
-<script>
+<script type="module">
+import { menuForDate, ageSummary } from "../menu_rules.mjs";
 // ===== 与 send_reminder 相同的轮换逻辑 =====
 const WEEK = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
@@ -165,7 +166,11 @@ function render() {
   const tomorrow = new Date(today.getTime() + 86400000);
   document.getElementById("dateLine").textContent = "明日 · " + fmtDate(tomorrow);
 
-  fetch("../menu.json").then(r => r.json()).then(menu => {
+  fetch("../menu.json", { cache: "no-store" }).then(r => {
+    if (!r.ok) throw new Error("菜单读取失败");
+    return r.json();
+  }).then(menu => {
+    menu = menuForDate(menu, tomorrow);
     const parts = menu.start_date.split("-");
     const startDate = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
     const used = new Set();
@@ -182,9 +187,9 @@ function render() {
     }
 
     const groups = [
-      { title: "🍳 早上 · " + porridge.name, tag: "粥/疙瘩汤", meals: [porridge] },
-      { title: "🥞 早上配 · " + pancake.name, tag: "小饼", meals: [pancake] },
-      { title: "🍜 下午 · " + lunch.name, tag: "面条", meals: [lunch] },
+      { title: "🍳 早上 · " + porridge.name, tag: porridge.kind || "早餐主食", meals: [porridge] },
+      { title: "🍳 早上配 · " + pancake.name, tag: pancake.kind || "早餐配餐", meals: [pancake] },
+      { title: "🍽️ 下午 · " + lunch.name, tag: lunch.kind || "下午正餐", meals: [lunch] },
     ];
 
     // 汇总食材
@@ -220,6 +225,13 @@ function render() {
     menuTitle.className = "meal-title";
     menuTitle.textContent = "🍽️ 明日菜单";
     menuBlock.appendChild(menuTitle);
+    for (const text of [ageSummary(menu), menu.feeding_note]) {
+      if (!text) continue;
+      const info = document.createElement("div");
+      info.className = "menu-line";
+      info.textContent = text;
+      menuBlock.appendChild(info);
+    }
     for (const g of groups) {
       const line = document.createElement("div");
       line.className = "menu-line";

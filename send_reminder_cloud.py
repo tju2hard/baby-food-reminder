@@ -8,6 +8,7 @@ SendKey 从环境变量 WEIXIN_SENDKEYS 读取（GitHub Secrets，逗号分隔�
 """
 
 import json
+from menu_rules import menu_for_date, age_summary
 import os
 import re
 import urllib.parse
@@ -110,7 +111,7 @@ def format_message(porridge, pancake, lunch_meal, tomorrow):
     lines += ["", "　　┈ 配 ┈"]
     lines += _meal_block(pancake, "🥞 %s" % pancake["name"])
     lines += ["", "— — — —"]
-    lines += _meal_block(lunch_meal, "🍜 下午 · %s" % lunch_meal["name"])
+    lines += _meal_block(lunch_meal, "🍽️ 下午 · %s" % lunch_meal["name"])
     lines += ["", "—— 来自宝宝的辅食管家"]
     return "\n".join(lines)
 
@@ -133,7 +134,7 @@ def main():
     now = datetime.now(BEIJING_TZ).date()
     tomorrow = now + timedelta(days=1)
 
-    menu = load_json(MENU_PATH)
+    menu = menu_for_date(load_json(MENU_PATH), tomorrow)
     start_date = date.fromisoformat(menu["start_date"])
 
     used = set()
@@ -149,12 +150,16 @@ def main():
         return 1
 
     message = format_message(porridge, pancake, lunch_meal, tomorrow)
+    if age_summary(menu):
+        message += "\n\n" + age_summary(menu)
+    if menu.get("feeding_note"):
+        message += "\n\n💡 " + menu["feeding_note"]
 
     proteins = [p.get("protein", "") for p in (porridge, pancake, lunch_meal)]
     if all(proteins):
-        message += "\n\n🥩 搭配自检：粥/小饼/下午蛋白源 %s，三项不重复" % "、".join(proteins)
+        message += "\n\n🥩 本日主要蛋白食材：%s（按菜谱标签）" % "、".join(proteins)
     else:
-        message += "\n\n🥩 搭配自检：今天蛋白源已覆盖（部分菜品无突出蛋白源）"
+        message += "\n\n🥩 各餐按主要蛋白食材标签尽量错开，不代表全天营养评估"
 
     servings = int(os.environ.get("SERVINGS", "1") or 1)
     babies = os.environ.get("BABIES", "").strip()

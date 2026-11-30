@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { pathToFileURL } from "node:url";
 
 
 async function importWorker(path) {
-  const source = fs.readFileSync(path, "utf8");
+  const source = fs.readFileSync(path, "utf8").replace(
+    '"./menu_rules.mjs"', JSON.stringify(pathToFileURL(process.cwd() + "/menu_rules.mjs").href)
+  );
   return import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
 }
 

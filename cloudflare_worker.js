@@ -1,3 +1,5 @@
+import { menuForDate, ageSummary } from "./menu_rules.mjs";
+
 // ============================================================
 // 宝宝辅食提醒 —— Cloudflare Worker（准点版）
 // Cron: 每天 06:00 UTC = 北京时间 14:00，Cloudflare 分钟级准点。
@@ -93,13 +95,13 @@ function buildMessage(porridge, pancake, lunch, tomorrow) {
   lines.push.apply(lines, mealBlock(pancake, "🥞 " + pancake.name));
   lines.push("");
   lines.push("— — — —");
-  lines.push.apply(lines, mealBlock(lunch, "🍜 下午 · " + lunch.name));
+  lines.push.apply(lines, mealBlock(lunch, "🍽️ 下午 · " + lunch.name));
   lines.push("");
   const proteins = [porridge, pancake, lunch].map(m => m.protein || "");
   if (proteins.every(Boolean)) {
-    lines.push("🥩 搭配自检：粥/小饼/下午蛋白源 " + proteins.join("、") + "，三项不重复");
+    lines.push("🥩 本日主要蛋白食材：" + proteins.join("、") + "（按菜谱标签）");
   } else {
-    lines.push("🥩 搭配自检：今天蛋白源已覆盖（部分菜品无突出蛋白源）");
+    lines.push("🥩 各餐按主要蛋白食材标签尽量错开，不代表全天营养评估");
   }
   if (SERVINGS > 1) {
     lines.push("");
@@ -131,7 +133,7 @@ async function sendServerChan(sendkey, title, desp) {
 }
 
 async function run(env) {
-  const menu = await fetchMenu();
+  let menu = await fetchMenu();
   const startParts = String(menu.start_date || "").split("-").map(Number);
   if (startParts.length !== 3 || startParts.some(n => !Number.isInteger(n))) {
     throw new Error("菜单 start_date 格式错误");
@@ -143,6 +145,7 @@ async function run(env) {
   const beijingToday = new Date(Date.now() + 8 * 3600000);
   beijingToday.setUTCHours(0, 0, 0, 0);
   const tomorrow = new Date(beijingToday.getTime() + 24 * 3600000);
+  menu = menuForDate(menu, tomorrow);
   const delta = Math.floor((tomorrow - start) / 86400000);
   if (delta < 0) return { ok: false, msg: "菜单还没到开餐日" };
 
@@ -154,7 +157,9 @@ async function run(env) {
   const lunch = pickBalanced(menu.lunch, delta, used);
   if (!porridge || !pancake || !lunch) return { ok: false, msg: "菜单不完整" };
 
-  const message = buildMessage(porridge, pancake, lunch, tomorrow);
+  let message = buildMessage(porridge, pancake, lunch, tomorrow);
+  if (ageSummary(menu)) message += "\n\n" + ageSummary(menu);
+  if (menu.feeding_note) message += "\n\n💡 " + menu.feeding_note;
   const title = "明日辅食提醒 · " + fmtDate(tomorrow).ym;
 
   const keys = (env.WEIXIN_SENDKEYS || "").split(",").map(s => s.trim()).filter(Boolean);
