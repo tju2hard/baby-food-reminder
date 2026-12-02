@@ -145,13 +145,13 @@ def format_message(porridge, pancake, lunch_meal, tomorrow, dinner_meal=None, me
 
     lines += ["🍳 " + meal_label(menu, "breakfast")]
     lines += _meal_block(porridge, "🥣 %s" % porridge["name"])
-    lines += ["", "　　┈ 配 ┈"]
-    lines += _meal_block(pancake, "🥞 %s" % pancake["name"])
     lines += ["", "— — — —"]
     lines += _meal_block(lunch_meal, "🍽️ " + meal_label(menu, "lunch") + " · " + lunch_meal["name"])
     if dinner_meal:
         lines += ["", "— — — —"]
         lines += _meal_block(dinner_meal, "🌙 " + meal_label(menu, "dinner") + " · " + dinner_meal["name"])
+        lines += ["", "　　┈ 配 ┈"]
+        lines += _meal_block(pancake, "🥞 晚餐配饼 · " + pancake["name"])
 
     lines += ["", "—— 来自宝宝的辅食管家"]
     return "\n".join(lines)
@@ -255,7 +255,7 @@ def main():
     if menu.get("feeding_note"):
         message += "\n\n💡 " + menu["feeding_note"]
 
-    # 早餐主食、配餐、午餐、晚餐的主要蛋白标签
+    # 早餐粥、晚餐配饼、午餐、晚餐粥的主要蛋白标签
     proteins = [p.get("protein", "") for p in (porridge, pancake, lunch_meal, dinner_meal)]
     if all(proteins):
         message += "\n\n🥩 本日主要蛋白食材：%s（按菜谱标签）" % "、".join(proteins)

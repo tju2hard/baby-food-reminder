@@ -34,6 +34,13 @@ class BalancedPlanTests(unittest.TestCase):
             meals = plan_day(self.menu, day)
             profiles = [m["food_profile"] for m in meals]
             self.assertNotEqual(meals[2]["name"], meals[3]["name"])
+            self.assertEqual(meals[0]["kind"], "粥")
+            self.assertEqual(meals[3]["kind"], "粥")
+            self.assertNotEqual(meals[0]["name"], meals[3]["name"])
+            self.assertIn(meals[1]["kind"], ("小饼", "蒸饼"))
+            self.assertIn(meals[2]["kind"], self.menu["meal_pattern"]["lunch_kinds"])
+            proteins = [m["protein"] for m in meals if m["protein"]]
+            self.assertEqual(len(proteins), len(set(proteins)))
             self.assertLessEqual(sum(p["eggs"] for p in profiles), 2)
             self.assertGreaterEqual(len({v for p in profiles for v in p["vegetables"]}), 3)
             orange = sum(p["orange"] for p in profiles)

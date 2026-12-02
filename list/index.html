@@ -162,9 +162,9 @@ function render() {
 
     const groups = [
       { title: "🍳 " + mealLabel(menu, "breakfast") + " · " + porridge.name, tag: porridge.kind || "早餐主食", meals: [porridge] },
-      { title: "🍳 早餐配餐 · " + pancake.name, tag: pancake.kind || "早餐配餐", meals: [pancake] },
       { title: "🍽️ " + mealLabel(menu, "lunch") + " · " + lunch.name, tag: lunch.kind || "正餐", meals: [lunch] },
       { title: "🌙 " + mealLabel(menu, "dinner") + " · " + dinner.name, tag: dinner.kind || "正餐", meals: [dinner] },
+      { title: "🥞 晚餐配饼 · " + pancake.name, tag: pancake.kind || "配饼", meals: [pancake] },
     ];
 
     // 汇总食材

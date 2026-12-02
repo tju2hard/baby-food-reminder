@@ -80,14 +80,13 @@ function buildMessage(porridge, pancake, lunch, dinner, tomorrow, menu) {
   lines.push("🍳 " + mealLabel(menu, "breakfast"));
   lines.push.apply(lines, mealBlock(porridge, "🥣 " + porridge.name));
   lines.push("");
-  lines.push("　　┈ 配 ┈");
-  lines.push.apply(lines, mealBlock(pancake, "🥞 " + pancake.name));
-  lines.push("");
   lines.push("— — — —");
   lines.push.apply(lines, mealBlock(lunch, "🍽️ " + mealLabel(menu, "lunch") + " · " + lunch.name));
   lines.push("");
   lines.push("— — — —");
   lines.push.apply(lines, mealBlock(dinner, "🌙 " + mealLabel(menu, "dinner") + " · " + dinner.name));
+  lines.push("　　┈ 配 ┈");
+  lines.push.apply(lines, mealBlock(pancake, "🥞 晚餐配饼 · " + pancake.name));
   lines.push("");
   const proteins = [porridge, pancake, lunch, dinner].map(m => m.protein || "");
   if (proteins.every(Boolean)) {

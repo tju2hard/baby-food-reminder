@@ -24,7 +24,7 @@ export function menuForDate(menu, targetDate) {
 export function ageSummary(menu) {
   if (menu.age_months === undefined) return "";
   const count = SECTIONS.reduce((n, key) => n + menu[key].length, 0);
-  return `👶 ${menu.age_months}个月 · 当前轮换${count}道 · 双份备料，按食欲分餐`;
+  return `👶 ${menu.age_months}个月 · 月龄菜库${count}道 · 双份备料，按食欲分餐`;
 }
 
 
@@ -34,9 +34,9 @@ export function mealLabel(menu, slot) {
   return name + " " + (menu?.meal_times?.[slot] || time);
 }
 
-// 午晚餐共享正餐菜库；晚餐错开七道，并排除午餐同一道菜。
+// 按用餐结构选晚餐库；早晚共享粥库时排除早餐同一道粥。
 export function dinnerOptions(menu, lunch) {
-  const meals = menu.lunch || [];
+  const meals = (menu.meal_pattern?.dinner === "porridge_and_pancake" ? menu.breakfast_porridge : menu.lunch) || [];
   if (!meals.length) return [];
   const offset = 7 % meals.length;
   return [...meals.slice(offset), ...meals.slice(0, offset)].filter(meal => meal.name !== lunch?.name);
@@ -65,15 +65,17 @@ export function planDay(menu, targetDate) {
   );
   const pair = rules && (menu.age_months ?? 18) >= 18 ? rules.main_protein_pairs[day] : null;
   for (const a of allowed(menu.breakfast_porridge)) {
-    for (const b of allowed(menu.breakfast_pancake)) {
+    for (const b of allowed(menu.breakfast_pancake).filter(m => !menu.meal_pattern || ["小饼", "蒸饼"].includes(m.kind))) {
       if (!partialOK([a, b])) continue;
-      for (const c of allowed(menu.lunch)) {
+      for (const c of allowed(menu.lunch).filter(m => !menu.meal_pattern || menu.meal_pattern.lunch_kinds.includes(m.kind))) {
         if (pair && c.protein !== pair[0]) continue;
         if (!partialOK([a, b, c])) continue;
-        for (const d of allowed(dinnerOptions(menu, c))) {
+        for (const d of allowed(dinnerOptions(menu, menu.meal_pattern ? a : c))) {
           if (pair && d.protein !== pair[1]) continue;
           const meals = [a, b, c, d];
           if (!partialOK(meals)) continue;
+          const proteins = meals.map(m => m.protein).filter(Boolean);
+          if (rules && new Set(proteins).size < proteins.length) continue;
           if (rules && new Set(meals.flatMap(m => profile(m).vegetables)).size < rules.min_vegetable_types) continue;
           return meals;
         }

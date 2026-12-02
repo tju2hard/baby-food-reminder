@@ -25,7 +25,7 @@ def age_summary(menu):
     if "age_months" not in menu:
         return ""
     count = sum(len(menu[key]) for key in SECTIONS)
-    return "👶 %s个月 · 当前轮换%s道 · 双份备料，按食欲分餐" % (menu["age_months"], count)
+    return "👶 %s个月 · 月龄菜库%s道 · 双份备料，按食欲分餐" % (menu["age_months"], count)
 
 
 def meal_label(menu, slot):
@@ -35,7 +35,7 @@ def meal_label(menu, slot):
 
 
 def dinner_options(menu, lunch):
-    meals = menu.get("lunch", [])
+    meals = menu.get("breakfast_porridge" if menu.get("meal_pattern", {}).get("dinner") == "porridge_and_pancake" else "lunch", [])
     if not meals:
         return []
     offset = 7 % len(meals)
@@ -69,16 +69,23 @@ def plan_day(menu, target_date):
     pair = rules["main_protein_pairs"][day] if rules and menu.get("age_months", 18) >= 18 else None
     for a in allowed(menu.get("breakfast_porridge", [])):
         for b in allowed(menu.get("breakfast_pancake", [])):
+            if menu.get("meal_pattern") and b.get("kind") not in ("小饼", "蒸饼"):
+                continue
             if not partial_ok([a, b]):
                 continue
             for c in allowed(menu.get("lunch", [])):
+                if menu.get("meal_pattern") and c.get("kind") not in menu["meal_pattern"]["lunch_kinds"]:
+                    continue
                 if pair and c["protein"] != pair[0] or not partial_ok([a, b, c]):
                     continue
-                for d in allowed(dinner_options(menu, c)):
+                for d in allowed(dinner_options(menu, a if menu.get("meal_pattern") else c)):
                     if pair and d["protein"] != pair[1]:
                         continue
                     meals = [a, b, c, d]
                     if not partial_ok(meals):
+                        continue
+                    proteins = [m.get("protein") for m in meals if m.get("protein")]
+                    if rules and len(set(proteins)) < len(proteins):
                         continue
                     if rules and len({v for m in meals for v in profile(m)["vegetables"]}) < rules["min_vegetable_types"]:
                         continue

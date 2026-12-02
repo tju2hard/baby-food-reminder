@@ -56,13 +56,16 @@ try {
       headers: { Authorization: "Bearer test-token" },
     }), { TRIGGER_TOKEN: "test-token", WEIXIN_SENDKEYS: "test-key" });
     assert.equal(response.status, 200);
-    assert.match(body, new RegExp(`当前轮换${count}道`));
+    assert.match(body, new RegExp(`月龄菜库${count}道`));
     for (const label of ["早餐 08:00–09:00", "午餐 12:00–13:00", "晚餐 17:00–18:00"]) {
       assert.ok(body.includes(label), label);
     }
     const lunchName = body.match(/午餐 12:00–13:00 · ([^\n]+)/)[1];
     const dinnerName = body.match(/晚餐 17:00–18:00 · ([^\n]+)/)[1];
     assert.notEqual(lunchName, dinnerName);
+    const dinnerIndex = body.indexOf("晚餐 17:00–18:00");
+    assert.ok(body.indexOf("晚餐配饼 · ") > dinnerIndex);
+    assert.ok(!body.slice(0, dinnerIndex).includes("🥞"));
     const tomorrow = new Date(now + 86400000);
     const eligible = menuForDate(menu, tomorrow);
     for (const key of SECTIONS) {
