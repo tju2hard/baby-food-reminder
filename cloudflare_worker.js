@@ -1,4 +1,4 @@
-import { menuForDate, ageSummary, mealLabel, dinnerOptions } from "./menu_rules.mjs";
+import { menuForDate, ageSummary, mealLabel, planDay } from "./menu_rules.mjs";
 
 // ============================================================
 // 宝宝辅食提醒 —— Cloudflare Worker（准点版）
@@ -29,17 +29,6 @@ function fmtDate(d) {
   return { ym: m + "月" + day + "日", wd };
 }
 
-function pickBalanced(meals, delta, used) {
-  if (!Array.isArray(meals) || meals.length === 0) return null;
-  const n = meals.length;
-  for (let i = 0; i < n; i++) {
-    const meal = meals[(delta + i) % n];
-    const p = meal.protein || "";
-    if (p && used.has(p)) continue;
-    return meal;
-  }
-  return meals[delta % n];
-}
 
 // 食材汇总（跨餐同名合并）
 function aggregate(meals) {
@@ -152,18 +141,11 @@ async function run(env) {
   const delta = Math.floor((tomorrow - start) / 86400000);
   if (delta < 0) return { ok: false, msg: "菜单还没到开餐日" };
 
-  const used = new Set();
-  const porridge = pickBalanced(menu.breakfast_porridge, delta, used);
-  if (porridge && porridge.protein) used.add(porridge.protein);
-  const pancake = pickBalanced(menu.breakfast_pancake, delta, used);
-  if (pancake && pancake.protein) used.add(pancake.protein);
-  const lunch = pickBalanced(menu.lunch, delta, used);
-  if (lunch && lunch.protein) used.add(lunch.protein);
-  const dinner = pickBalanced(dinnerOptions(menu, lunch), delta, used);
-  if (!porridge || !pancake || !lunch || !dinner) return { ok: false, msg: "菜单不完整" };
+  const [porridge, pancake, lunch, dinner] = planDay(menu, tomorrow);
 
   let message = buildMessage(porridge, pancake, lunch, dinner, tomorrow, menu);
   if (ageSummary(menu)) message += "\n\n" + ageSummary(menu);
+  if (menu.balance_note) message += "\n\n🍽️ " + menu.balance_note;
   if (menu.feeding_note) message += "\n\n💡 " + menu.feeding_note;
   const title = "明日辅食提醒 · " + fmtDate(tomorrow).ym;
 

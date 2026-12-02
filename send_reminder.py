@@ -7,7 +7,7 @@
 """
 
 import json
-from menu_rules import menu_for_date, age_summary, meal_label, dinner_options
+from menu_rules import menu_for_date, age_summary, meal_label, plan_day
 import os
 import re
 import sys
@@ -237,27 +237,21 @@ def main():
     config = load_json(CONFIG_PATH)
     menu = load_json(MENU_PATH)
 
-    start_date = date.fromisoformat(menu["start_date"])
     tomorrow = date.today() + timedelta(days=1)
     menu = menu_for_date(menu, tomorrow)
 
     # 早午晚搭配：按主要蛋白标签尽量错开
-    used = set()
-    porridge, por_err = pick_balanced(menu["breakfast_porridge"], start_date, tomorrow, used)
-    used.add(porridge.get("protein", "")) if porridge else None
-    pancake, pan_err = pick_balanced(menu["breakfast_pancake"], start_date, tomorrow, used)
-    used.add(pancake.get("protein", "")) if pancake else None
-    lunch_meal, lunch_err = pick_balanced(menu["lunch"], start_date, tomorrow, used)
-    if lunch_meal:
-        used.add(lunch_meal.get("protein", ""))
-    dinner_meal, dinner_err = pick_balanced(dinner_options(menu, lunch_meal), start_date, tomorrow, used)
-    if por_err or pan_err or lunch_err or dinner_err:
-        print("[跳过] 菜单未就绪: %s %s %s %s" % (por_err or "", pan_err or "", lunch_err or "", dinner_err or ""))
-        return 0
+    try:
+        porridge, pancake, lunch_meal, dinner_meal = plan_day(menu, tomorrow)
+    except ValueError as exc:
+        print("[跳过] 菜单未就绪: %s" % exc)
+        return 1
 
     message = format_message(porridge, pancake, lunch_meal, tomorrow, dinner_meal, menu)
     if age_summary(menu):
         message += "\n\n" + age_summary(menu)
+    if menu.get("balance_note"):
+        message += "\n\n🍽️ " + menu["balance_note"]
     if menu.get("feeding_note"):
         message += "\n\n💡 " + menu["feeding_note"]
 

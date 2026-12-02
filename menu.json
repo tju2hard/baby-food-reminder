@@ -19,7 +19,18 @@
       "note": "猪肝补铁，但一定要熟透",
       "protein": "猪肝",
       "min_months": 12,
-      "kind": "粥"
+      "kind": "粥",
+      "food_profile": {
+        "proteins": [
+          "猪肉"
+        ],
+        "vegetables": [
+          "菠菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": true
+      }
     },
     {
       "name": "番茄疙瘩汤",
@@ -39,7 +50,18 @@
       "note": "面疙瘩大小不均没关系，小的更软",
       "protein": "蛋",
       "min_months": 12,
-      "kind": "疙瘩汤"
+      "kind": "疙瘩汤",
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [
+          "番茄"
+        ],
+        "eggs": 2.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "南瓜小米粥",
@@ -58,7 +80,16 @@
       "note": "小米提前泡过更容易煮烂",
       "protein": "",
       "min_months": 12,
-      "kind": "粥"
+      "kind": "粥",
+      "food_profile": {
+        "proteins": [],
+        "vegetables": [
+          "南瓜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "鳕鱼时蔬粥",
@@ -78,7 +109,18 @@
       "note": "鳕鱼刺少但也要仔细检查，蒸熟后更好挑刺",
       "protein": "鳕鱼",
       "min_months": 12,
-      "kind": "粥"
+      "kind": "粥",
+      "food_profile": {
+        "proteins": [
+          "鳕鱼"
+        ],
+        "vegetables": [
+          "胡萝卜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "山药猪肉粥",
@@ -98,7 +140,16 @@
       "note": "猪肉末下锅前用清水抓开，不容易粘成一坨",
       "protein": "猪肉",
       "min_months": 12,
-      "kind": "粥"
+      "kind": "粥",
+      "food_profile": {
+        "proteins": [
+          "猪肉"
+        ],
+        "vegetables": [],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "西兰花虾仁粥",
@@ -117,7 +168,18 @@
       "note": "西兰花最后放，颜色翠绿口感好",
       "protein": "虾",
       "min_months": 12,
-      "kind": "粥"
+      "kind": "粥",
+      "food_profile": {
+        "proteins": [
+          "虾"
+        ],
+        "vegetables": [
+          "西兰花"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "鸡肉青菜燕麦粥",
@@ -134,7 +196,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "鸡肉",
       "kind": "粥",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "鸡肉"
+        ],
+        "vegetables": [
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "胡萝卜牛肉粥",
@@ -151,7 +224,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "牛肉",
       "kind": "粥",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "牛肉"
+        ],
+        "vegetables": [
+          "胡萝卜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "山药燕麦粥",
@@ -167,7 +251,14 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "",
       "kind": "粥",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [],
+        "vegetables": [],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "小白菜豆腐疙瘩汤",
@@ -184,7 +275,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "豆腐",
       "kind": "疙瘩汤",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "豆腐"
+        ],
+        "vegetables": [
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "南瓜燕麦粥",
@@ -200,7 +302,16 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "",
       "kind": "粥",
-      "min_months": 21
+      "min_months": 21,
+      "food_profile": {
+        "proteins": [],
+        "vegetables": [
+          "南瓜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "鸡肉蔬菜小面片",
@@ -219,7 +330,19 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "鸡肉",
       "kind": "面片汤",
-      "min_months": 24
+      "min_months": 24,
+      "food_profile": {
+        "proteins": [
+          "鸡肉"
+        ],
+        "vegetables": [
+          "胡萝卜",
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     }
   ],
   "breakfast_pancake": [
@@ -240,7 +363,16 @@
       "note": "玉米处理成细泥；饼保持松软，切成易入口的小块",
       "protein": "蛋",
       "min_months": 12,
-      "kind": "小饼"
+      "kind": "小饼",
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [],
+        "eggs": 2.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "西葫芦虾仁饼",
@@ -259,7 +391,19 @@
       "note": "西葫芦一定要挤干水分，饼才不散",
       "protein": "虾",
       "min_months": 12,
-      "kind": "小饼"
+      "kind": "小饼",
+      "food_profile": {
+        "proteins": [
+          "虾",
+          "蛋"
+        ],
+        "vegetables": [
+          "西葫芦"
+        ],
+        "eggs": 2.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "土豆胡萝卜饼",
@@ -278,7 +422,18 @@
       "note": "土豆丝挤干后饼更成型",
       "protein": "蛋",
       "min_months": 12,
-      "kind": "小饼"
+      "kind": "小饼",
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [
+          "胡萝卜"
+        ],
+        "eggs": 2.0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "鳕鱼土豆饼",
@@ -297,7 +452,17 @@
       "note": "鳕鱼刺一定要挑干净，压碎前用手逐根确认",
       "protein": "鳕鱼",
       "min_months": 12,
-      "kind": "小饼"
+      "kind": "小饼",
+      "food_profile": {
+        "proteins": [
+          "鳕鱼",
+          "蛋"
+        ],
+        "vegetables": [],
+        "eggs": 2.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "鸡蛋蔬菜饼",
@@ -316,7 +481,19 @@
       "note": "菜碎焯过水，饼更容易煎熟",
       "protein": "蛋",
       "min_months": 12,
-      "kind": "小饼"
+      "kind": "小饼",
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [
+          "胡萝卜",
+          "小白菜"
+        ],
+        "eggs": 2.0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "香蕉燕麦饼",
@@ -334,7 +511,16 @@
       "note": "香蕉自带甜味，宝宝很爱吃",
       "protein": "蛋",
       "min_months": 12,
-      "kind": "小饼"
+      "kind": "小饼",
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [],
+        "eggs": 2.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "西兰花豆腐蒸糕",
@@ -352,7 +538,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "豆腐",
       "kind": "蒸糕",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "豆腐"
+        ],
+        "vegetables": [
+          "西兰花"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "胡萝卜鸡肉蒸饼",
@@ -370,7 +567,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "鸡肉",
       "kind": "蒸饼",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "鸡肉"
+        ],
+        "vegetables": [
+          "胡萝卜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "山药鸡蛋蒸糕",
@@ -388,7 +596,16 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "蛋",
       "kind": "蒸糕",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [],
+        "eggs": 1.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "南瓜豆腐小饼",
@@ -406,7 +623,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "豆腐",
       "kind": "小饼",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "豆腐"
+        ],
+        "vegetables": [
+          "南瓜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "苹果燕麦蒸糕",
@@ -425,7 +653,16 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "蛋",
       "kind": "蒸糕",
-      "min_months": 21
+      "min_months": 21,
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [],
+        "eggs": 1.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "白菜猪肉软包子",
@@ -444,7 +681,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "猪肉",
       "kind": "软包子",
-      "min_months": 24
+      "min_months": 24,
+      "food_profile": {
+        "proteins": [
+          "猪肉"
+        ],
+        "vegetables": [
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     }
   ],
   "lunch": [
@@ -465,7 +713,18 @@
       "note": "南瓜泥就是天然浓汤，不用额外调味",
       "protein": "虾",
       "min_months": 12,
-      "kind": "面条"
+      "kind": "面条",
+      "food_profile": {
+        "proteins": [
+          "虾"
+        ],
+        "vegetables": [
+          "南瓜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "青菜瘦肉面",
@@ -483,7 +742,18 @@
       "note": "瘦肉末下锅前用清水抓开，不成坨",
       "protein": "猪肉",
       "min_months": 12,
-      "kind": "面条"
+      "kind": "面条",
+      "food_profile": {
+        "proteins": [
+          "猪肉"
+        ],
+        "vegetables": [
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "番茄鸡蛋面",
@@ -502,7 +772,18 @@
       "note": "番茄选熟透的，口感更酸甜开胃",
       "protein": "蛋",
       "min_months": 12,
-      "kind": "面条"
+      "kind": "面条",
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [
+          "番茄"
+        ],
+        "eggs": 2.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "鳕鱼青菜面",
@@ -520,7 +801,18 @@
       "note": "鳕鱼碎蒸过再入面，鲜味足又安全",
       "protein": "鳕鱼",
       "min_months": 12,
-      "kind": "面条"
+      "kind": "面条",
+      "food_profile": {
+        "proteins": [
+          "鳕鱼"
+        ],
+        "vegetables": [
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "丝瓜鸡蛋面",
@@ -538,7 +830,18 @@
       "note": "丝瓜清爽，夏天吃最合适",
       "protein": "蛋",
       "min_months": 12,
-      "kind": "面条"
+      "kind": "面条",
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [
+          "丝瓜"
+        ],
+        "eggs": 2.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "西兰花牛肉碎面",
@@ -557,7 +860,18 @@
       "note": "牛肉易老，小火慢炒、别炒太久",
       "protein": "牛肉",
       "min_months": 12,
-      "kind": "面条"
+      "kind": "面条",
+      "food_profile": {
+        "proteins": [
+          "牛肉"
+        ],
+        "vegetables": [
+          "西兰花"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "山药排骨汤面",
@@ -576,7 +890,18 @@
       "note": "炖汤的排骨肉很软，宝宝好嚼",
       "protein": "排骨",
       "min_months": 12,
-      "kind": "面条"
+      "kind": "面条",
+      "food_profile": {
+        "proteins": [
+          "猪肉"
+        ],
+        "vegetables": [
+          "胡萝卜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "番茄牛肉烩软饭",
@@ -595,7 +920,19 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "牛肉",
       "kind": "烩饭",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "牛肉"
+        ],
+        "vegetables": [
+          "番茄",
+          "胡萝卜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "南瓜鸡肉焖饭",
@@ -613,7 +950,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "鸡肉",
       "kind": "焖饭",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "鸡肉"
+        ],
+        "vegetables": [
+          "南瓜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "西兰花鳕鱼软饭",
@@ -631,7 +979,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "鳕鱼",
       "kind": "软饭配菜",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "鳕鱼"
+        ],
+        "vegetables": [
+          "西兰花"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "土豆猪肉焖饭",
@@ -650,7 +1009,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "猪肉",
       "kind": "焖饭",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "猪肉"
+        ],
+        "vegetables": [
+          "胡萝卜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "虾仁豆腐烩饭",
@@ -669,7 +1039,19 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "虾",
       "kind": "烩饭",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "虾",
+          "豆腐"
+        ],
+        "vegetables": [
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "菠菜鸡蛋软饭",
@@ -687,26 +1069,49 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "蛋",
       "kind": "软饭配菜",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "蛋"
+        ],
+        "vegetables": [
+          "菠菜"
+        ],
+        "eggs": 2.0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
-      "name": "胡萝卜鸡肉烩饭",
+      "name": "菜花鸡肉烩饭",
       "ingredients": [
         "大米 80g",
         "鸡胸肉 70g",
-        "胡萝卜 60g",
+        "菜花 60g",
         "西葫芦 60g"
       ],
       "steps": [
         "大米煮成软饭，鸡肉去筋膜剁细",
-        "胡萝卜、西葫芦去皮切细，加水煮软",
+        "菜花洗净切细，西葫芦去皮切细，加水煮软",
         "下鸡肉末打散煮至全熟",
         "加入软饭煨至湿润软熟"
       ],
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "鸡肉",
       "kind": "烩饭",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "鸡肉"
+        ],
+        "vegetables": [
+          "菜花",
+          "西葫芦"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "山药牛肉软饭",
@@ -725,7 +1130,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "牛肉",
       "kind": "软饭配菜",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "牛肉"
+        ],
+        "vegetables": [
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "番茄豆腐烩饭",
@@ -744,7 +1160,19 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "豆腐",
       "kind": "烩饭",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "豆腐"
+        ],
+        "vegetables": [
+          "番茄",
+          "西兰花"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "排骨冬瓜软饭",
@@ -762,7 +1190,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "排骨",
       "kind": "软饭配菜",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "猪肉"
+        ],
+        "vegetables": [
+          "冬瓜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "白菜猪肉小馄饨",
@@ -780,26 +1219,49 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "猪肉",
       "kind": "馄饨",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "猪肉"
+        ],
+        "vegetables": [
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
-      "name": "鸡肉蔬菜面片汤",
+      "name": "鸡肉菜花面片汤",
       "ingredients": [
         "面粉 80g",
         "鸡胸肉 70g",
-        "胡萝卜 50g",
+        "菜花 50g",
         "小白菜 40g"
       ],
       "steps": [
         "面粉加水揉成面团，醒15分钟，擀薄切小片",
-        "鸡肉去筋膜剁细，胡萝卜和小白菜切碎",
-        "清水烧开，下鸡肉打散煮透，放胡萝卜煮软",
+        "鸡肉去筋膜剁细，菜花和小白菜切碎",
+        "清水烧开，下鸡肉打散煮透，放菜花煮软",
         "下面片和菜碎煮至面片软透"
       ],
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "鸡肉",
       "kind": "面片汤",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "鸡肉"
+        ],
+        "vegetables": [
+          "菜花",
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "冬瓜虾仁短面",
@@ -816,7 +1278,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "虾",
       "kind": "面条",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "虾"
+        ],
+        "vegetables": [
+          "冬瓜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "番茄牛肉软意面",
@@ -835,7 +1308,19 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "牛肉",
       "kind": "意面",
-      "min_months": 21
+      "min_months": 21,
+      "food_profile": {
+        "proteins": [
+          "牛肉"
+        ],
+        "vegetables": [
+          "番茄",
+          "胡萝卜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "鸡肉西兰花软米饭",
@@ -854,7 +1339,19 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "鸡肉",
       "kind": "软饭配菜",
-      "min_months": 24
+      "min_months": 24,
+      "food_profile": {
+        "proteins": [
+          "鸡肉"
+        ],
+        "vegetables": [
+          "胡萝卜",
+          "西兰花"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     },
     {
       "name": "白菜牛肉软饺子",
@@ -872,7 +1369,18 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "牛肉",
       "kind": "饺子",
-      "min_months": 24
+      "min_months": 24,
+      "food_profile": {
+        "proteins": [
+          "牛肉"
+        ],
+        "vegetables": [
+          "大白菜"
+        ],
+        "eggs": 0,
+        "orange": false,
+        "liver": false
+      }
     },
     {
       "name": "南瓜鳕鱼烩饭",
@@ -891,7 +1399,19 @@
       "note": "煮至软熟、易压碎；按宝宝咀嚼能力切小，双份按食欲分餐",
       "protein": "鳕鱼",
       "kind": "烩饭",
-      "min_months": 18
+      "min_months": 18,
+      "food_profile": {
+        "proteins": [
+          "鳕鱼"
+        ],
+        "vegetables": [
+          "南瓜",
+          "小白菜"
+        ],
+        "eggs": 0,
+        "orange": true,
+        "liver": false
+      }
     }
   ],
   "birth_date": "2025-05-14",
@@ -918,11 +1438,60 @@
     {
       "title": "CDC：预防食物噎呛",
       "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html"
+    },
+    {
+      "title": "NHS：幼儿饮食搭配",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/what-to-feed-young-children/"
+    },
+    {
+      "title": "DermNet：胡萝卜素相关肤色变化",
+      "url": "https://dermnetnz.org/topics/carotenoderma"
     }
   ],
   "meal_times": {
     "breakfast": "08:00–09:00",
     "lunch": "12:00–13:00",
     "dinner": "17:00–18:00"
-  }
+  },
+  "balance_rules": {
+    "orange_days": [
+      0,
+      3
+    ],
+    "max_orange_dishes": 1,
+    "max_eggs_double_serving": 2,
+    "min_vegetable_types": 3,
+    "liver_day": 6,
+    "main_protein_pairs": [
+      [
+        "牛肉",
+        "鳕鱼"
+      ],
+      [
+        "猪肉",
+        "豆腐"
+      ],
+      [
+        "鸡肉",
+        "虾"
+      ],
+      [
+        "牛肉",
+        "蛋"
+      ],
+      [
+        "猪肉",
+        "鳕鱼"
+      ],
+      [
+        "鸡肉",
+        "豆腐"
+      ],
+      [
+        "猪肉",
+        "虾"
+      ]
+    ]
+  },
+  "balance_note": "搭配安排：午晚餐轮换肉、鱼虾、蛋和豆腐；按实际食材控制鸡蛋叠加，蔬菜换样。南瓜/胡萝卜只在每轮7天中的2天参与选择，每天至多一道含它们的菜；这是家庭轮换偏好，不是医学摄入上限。奶或奶制品、水果及加餐另按日常安排，生长情况看身高体重曲线。"
 }

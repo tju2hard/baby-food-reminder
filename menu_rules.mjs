@@ -41,3 +41,44 @@ export function dinnerOptions(menu, lunch) {
   const offset = 7 % meals.length;
   return [...meals.slice(offset), ...meals.slice(0, offset)].filter(meal => meal.name !== lunch?.name);
 }
+
+// 规则约束的是菜式搭配，不计算营养素达标或保证生长、肤色效果。
+export function planDay(menu, targetDate) {
+  menu = menuForDate(menu, targetDate);
+  const delta = Math.floor((targetDate - new Date(menu.start_date + "T00:00:00Z")) / 86400000);
+  if (delta < 0) throw new Error("菜单还没到开餐日");
+  const rules = menu.balance_rules;
+  const day = delta % 7;
+  const profile = meal => meal.food_profile || { eggs: 0, orange: false, liver: false, vegetables: [] };
+  const rotate = meals => {
+    if (!meals.length) return [];
+    const i = delta % meals.length;
+    return [...meals.slice(i), ...meals.slice(0, i)];
+  };
+  const allowed = meals => rotate(meals || []).filter(meal => !rules || (
+    (!profile(meal).orange || rules.orange_days.includes(day)) &&
+    (!profile(meal).liver || day === rules.liver_day)
+  ));
+  const partialOK = meals => !rules || (
+    meals.reduce((n, m) => n + profile(m).eggs, 0) <= rules.max_eggs_double_serving &&
+    meals.filter(m => profile(m).orange).length <= rules.max_orange_dishes
+  );
+  const pair = rules && (menu.age_months ?? 18) >= 18 ? rules.main_protein_pairs[day] : null;
+  for (const a of allowed(menu.breakfast_porridge)) {
+    for (const b of allowed(menu.breakfast_pancake)) {
+      if (!partialOK([a, b])) continue;
+      for (const c of allowed(menu.lunch)) {
+        if (pair && c.protein !== pair[0]) continue;
+        if (!partialOK([a, b, c])) continue;
+        for (const d of allowed(dinnerOptions(menu, c))) {
+          if (pair && d.protein !== pair[1]) continue;
+          const meals = [a, b, c, d];
+          if (!partialOK(meals)) continue;
+          if (rules && new Set(meals.flatMap(m => profile(m).vegetables)).size < rules.min_vegetable_types) continue;
+          return meals;
+        }
+      }
+    }
+  }
+  throw new Error("菜库无法满足当前搭配规则，请调整菜谱或规则");
+}

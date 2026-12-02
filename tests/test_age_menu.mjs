@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { SECTIONS, ageMonths, menuForDate } from "../menu_rules.mjs";
+import { SECTIONS, ageMonths, menuForDate, planDay } from "../menu_rules.mjs";
 
 const menu = JSON.parse(fs.readFileSync("menu.json", "utf8"));
 const dates = ["2026-11-13", "2026-11-14", "2027-02-13", "2027-02-14", "2027-05-13", "2027-05-14", "2028-02-29"];
@@ -18,6 +18,18 @@ for (let i = 0; i < dates.length; i++) {
 }
 assert.equal(ageMonths(menu.birth_date, new Date("2026-12-01T00:00:00Z")), 18);
 assert.throws(() => ageMonths("2025-02-30", new Date()), /出生日期无效/);
+
+const plannedDates = Array.from({length: 365}, (_, i) => new Date(Date.UTC(2026, 10, 14 + i)).toISOString().slice(0, 10));
+const pythonPlans = JSON.parse(execFileSync("python3", ["-c", `
+import json
+from datetime import date
+from menu_rules import plan_day
+with open('menu.json') as f: menu = json.load(f)
+print(json.dumps([[m['name'] for m in plan_day(menu, date.fromisoformat(d))] for d in ${JSON.stringify(plannedDates)}]))
+`], {encoding: "utf8"}));
+for (let i = 0; i < plannedDates.length; i++) {
+  assert.deepEqual(planDay(menu, new Date(plannedDates[i] + "T00:00:00Z")).map(m => m.name), pythonPlans[i]);
+}
 
 // Exercise the real worker at each phase; fetch is mocked so no reminder is sent.
 const source = fs.readFileSync("cloudflare_worker.js", "utf8").replace(

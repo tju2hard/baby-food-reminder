@@ -132,23 +132,10 @@
 <div class="footer">买一样，点一下 ✓ · 状态自动保存</div>
 
 <script type="module">
-import { menuForDate, ageSummary, mealLabel, dinnerOptions } from "../menu_rules.mjs";
+import { menuForDate, ageSummary, mealLabel, planDay } from "../menu_rules.mjs";
 // ===== 与 send_reminder 相同的轮换逻辑 =====
 const WEEK = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
-function pickBalanced(meals, startDate, tomorrow, used) {
-  if (!Array.isArray(meals) || meals.length === 0) return null;
-  const n = meals.length;
-  const delta = Math.floor((tomorrow - startDate) / 86400000);
-  if (delta < 0) return null;
-  for (let i = 0; i < n; i++) {
-    const meal = meals[(delta + i) % n];
-    const p = meal.protein || "";
-    if (p && used.has(p)) continue;
-    return meal;
-  }
-  return meals[delta % n];
-}
 
 // 北京时间：统一用 UTC+8 偏移算，不受设备时区影响
 // 返回"北京当天0点"对应的 UTC 零点日期，后续一律用 getUTC* 读取
@@ -171,23 +158,7 @@ function render() {
     return r.json();
   }).then(menu => {
     menu = menuForDate(menu, tomorrow);
-    const parts = menu.start_date.split("-");
-    const startDate = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
-    const used = new Set();
-    const porridge = pickBalanced(menu.breakfast_porridge, startDate, tomorrow, used);
-    if (porridge) used.add(porridge.protein || "");
-    const pancake = pickBalanced(menu.breakfast_pancake, startDate, tomorrow, used);
-    if (pancake) used.add(pancake.protein || "");
-    const lunch = pickBalanced(menu.lunch, startDate, tomorrow, used);
-
-    if (lunch) used.add(lunch.protein || "");
-    const dinner = pickBalanced(dinnerOptions(menu, lunch), startDate, tomorrow, used);
-
-    if (!porridge || !pancake || !lunch || !dinner) {
-      document.getElementById("content").innerHTML =
-        '<div class="load-err">菜单未就绪，请检查开餐日期和菜库</div>';
-      return;
-    }
+    const [porridge, pancake, lunch, dinner] = planDay(menu, tomorrow);
 
     const groups = [
       { title: "🍳 " + mealLabel(menu, "breakfast") + " · " + porridge.name, tag: porridge.kind || "早餐主食", meals: [porridge] },
@@ -229,7 +200,7 @@ function render() {
     menuTitle.className = "meal-title";
     menuTitle.textContent = "🍽️ 明日菜单";
     menuBlock.appendChild(menuTitle);
-    for (const text of [ageSummary(menu), menu.feeding_note]) {
+    for (const text of [ageSummary(menu), menu.balance_note, menu.feeding_note]) {
       if (!text) continue;
       const info = document.createElement("div");
       info.className = "menu-line";

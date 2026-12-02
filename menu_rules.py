@@ -41,3 +41,46 @@ def dinner_options(menu, lunch):
     offset = 7 % len(meals)
     return [meal for meal in meals[offset:] + meals[:offset]
             if meal["name"] != (lunch or {}).get("name")]
+
+
+def plan_day(menu, target_date):
+    menu = menu_for_date(menu, target_date)
+    delta = (target_date - date.fromisoformat(menu["start_date"])).days
+    if delta < 0:
+        raise ValueError("菜单还没到开餐日")
+    rules = menu.get("balance_rules")
+    day = delta % 7
+
+    def profile(meal):
+        return meal.get("food_profile", {"eggs": 0, "orange": False, "liver": False, "vegetables": []})
+
+    def allowed(meals):
+        if not meals:
+            return []
+        i = delta % len(meals)
+        return [meal for meal in meals[i:] + meals[:i] if not rules or (
+            (not profile(meal)["orange"] or day in rules["orange_days"]) and
+            (not profile(meal)["liver"] or day == rules["liver_day"]))]
+
+    def partial_ok(meals):
+        return not rules or (sum(profile(m)["eggs"] for m in meals) <= rules["max_eggs_double_serving"] and
+                             sum(profile(m)["orange"] for m in meals) <= rules["max_orange_dishes"])
+
+    pair = rules["main_protein_pairs"][day] if rules and menu.get("age_months", 18) >= 18 else None
+    for a in allowed(menu.get("breakfast_porridge", [])):
+        for b in allowed(menu.get("breakfast_pancake", [])):
+            if not partial_ok([a, b]):
+                continue
+            for c in allowed(menu.get("lunch", [])):
+                if pair and c["protein"] != pair[0] or not partial_ok([a, b, c]):
+                    continue
+                for d in allowed(dinner_options(menu, c)):
+                    if pair and d["protein"] != pair[1]:
+                        continue
+                    meals = [a, b, c, d]
+                    if not partial_ok(meals):
+                        continue
+                    if rules and len({v for m in meals for v in profile(m)["vegetables"]}) < rules["min_vegetable_types"]:
+                        continue
+                    return meals
+    raise ValueError("菜库无法满足当前搭配规则，请调整菜谱或规则")
