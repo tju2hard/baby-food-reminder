@@ -29,7 +29,7 @@ def sample_menu():
         "start_date": "2026-01-01",
         "breakfast_porridge": [meal("粥", "肉")],
         "breakfast_pancake": [meal("饼", "蛋")],
-        "lunch": [meal("面", "鱼")],
+        "lunch": [meal("面", "鱼"), meal("饭", "鸡肉")],
     }
 
 

@@ -132,7 +132,7 @@
 <div class="footer">买一样，点一下 ✓ · 状态自动保存</div>
 
 <script type="module">
-import { menuForDate, ageSummary } from "../menu_rules.mjs";
+import { menuForDate, ageSummary, mealLabel, dinnerOptions } from "../menu_rules.mjs";
 // ===== 与 send_reminder 相同的轮换逻辑 =====
 const WEEK = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
@@ -180,16 +180,20 @@ function render() {
     if (pancake) used.add(pancake.protein || "");
     const lunch = pickBalanced(menu.lunch, startDate, tomorrow, used);
 
-    if (!porridge || !pancake || !lunch) {
+    if (lunch) used.add(lunch.protein || "");
+    const dinner = pickBalanced(dinnerOptions(menu, lunch), startDate, tomorrow, used);
+
+    if (!porridge || !pancake || !lunch || !dinner) {
       document.getElementById("content").innerHTML =
-        '<div class="load-err">菜单还没到开餐日</div>';
+        '<div class="load-err">菜单未就绪，请检查开餐日期和菜库</div>';
       return;
     }
 
     const groups = [
-      { title: "🍳 早上 · " + porridge.name, tag: porridge.kind || "早餐主食", meals: [porridge] },
-      { title: "🍳 早上配 · " + pancake.name, tag: pancake.kind || "早餐配餐", meals: [pancake] },
-      { title: "🍽️ 下午 · " + lunch.name, tag: lunch.kind || "下午正餐", meals: [lunch] },
+      { title: "🍳 " + mealLabel(menu, "breakfast") + " · " + porridge.name, tag: porridge.kind || "早餐主食", meals: [porridge] },
+      { title: "🍳 早餐配餐 · " + pancake.name, tag: pancake.kind || "早餐配餐", meals: [pancake] },
+      { title: "🍽️ " + mealLabel(menu, "lunch") + " · " + lunch.name, tag: lunch.kind || "正餐", meals: [lunch] },
+      { title: "🌙 " + mealLabel(menu, "dinner") + " · " + dinner.name, tag: dinner.kind || "正餐", meals: [dinner] },
     ];
 
     // 汇总食材

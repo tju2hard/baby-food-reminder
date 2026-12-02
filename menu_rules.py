@@ -26,3 +26,18 @@ def age_summary(menu):
         return ""
     count = sum(len(menu[key]) for key in SECTIONS)
     return "👶 %s个月 · 当前轮换%s道 · 双份备料，按食欲分餐" % (menu["age_months"], count)
+
+
+def meal_label(menu, slot):
+    defaults = {"breakfast": ("早餐", "08:00–09:00"), "lunch": ("午餐", "12:00–13:00"), "dinner": ("晚餐", "17:00–18:00")}
+    name, time = defaults[slot]
+    return name + " " + (menu or {}).get("meal_times", {}).get(slot, time)
+
+
+def dinner_options(menu, lunch):
+    meals = menu.get("lunch", [])
+    if not meals:
+        return []
+    offset = 7 % len(meals)
+    return [meal for meal in meals[offset:] + meals[:offset]
+            if meal["name"] != (lunch or {}).get("name")]

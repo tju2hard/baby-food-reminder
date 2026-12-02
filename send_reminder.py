@@ -7,7 +7,7 @@
 """
 
 import json
-from menu_rules import menu_for_date, age_summary
+from menu_rules import menu_for_date, age_summary, meal_label, dinner_options
 import os
 import re
 import sys
@@ -129,12 +129,12 @@ def _meal_block(meal, title):
     return lines
 
 
-def format_message(porridge, pancake, lunch_meal, tomorrow):
+def format_message(porridge, pancake, lunch_meal, tomorrow, dinner_meal=None, menu=None):
     date_str = f"{tomorrow.month}月{tomorrow.day}日 {WEEKDAYS[tomorrow.weekday()]}"
     lines = ["🍚 明日辅食提醒（%s）" % date_str, ""]
 
     lines += ["🛒 明日备料清单："]
-    lines += aggregate_ingredients([porridge, pancake, lunch_meal])
+    lines += aggregate_ingredients([porridge, pancake, lunch_meal] + ([dinner_meal] if dinner_meal else []))
     lines += [
         "",
         "🛒 打开可勾选清单：https://tju2hard.github.io/baby-food-reminder/list/",
@@ -143,12 +143,15 @@ def format_message(porridge, pancake, lunch_meal, tomorrow):
         "— — — —",
     ]
 
-    lines += ["🍳 早上"]
+    lines += ["🍳 " + meal_label(menu, "breakfast")]
     lines += _meal_block(porridge, "🥣 %s" % porridge["name"])
     lines += ["", "　　┈ 配 ┈"]
     lines += _meal_block(pancake, "🥞 %s" % pancake["name"])
     lines += ["", "— — — —"]
-    lines += _meal_block(lunch_meal, "🍽️ 下午 · %s" % lunch_meal["name"])
+    lines += _meal_block(lunch_meal, "🍽️ " + meal_label(menu, "lunch") + " · " + lunch_meal["name"])
+    if dinner_meal:
+        lines += ["", "— — — —"]
+        lines += _meal_block(dinner_meal, "🌙 " + meal_label(menu, "dinner") + " · " + dinner_meal["name"])
 
     lines += ["", "—— 来自宝宝的辅食管家"]
     return "\n".join(lines)
@@ -238,25 +241,28 @@ def main():
     tomorrow = date.today() + timedelta(days=1)
     menu = menu_for_date(menu, tomorrow)
 
-    # 营养搭配自检 + 自动避重：三顿蛋白源不重复
+    # 早午晚搭配：按主要蛋白标签尽量错开
     used = set()
     porridge, por_err = pick_balanced(menu["breakfast_porridge"], start_date, tomorrow, used)
     used.add(porridge.get("protein", "")) if porridge else None
     pancake, pan_err = pick_balanced(menu["breakfast_pancake"], start_date, tomorrow, used)
     used.add(pancake.get("protein", "")) if pancake else None
     lunch_meal, lunch_err = pick_balanced(menu["lunch"], start_date, tomorrow, used)
-    if por_err or pan_err or lunch_err:
-        print("[跳过] 菜单未就绪: %s %s %s" % (por_err or "", pan_err or "", lunch_err or ""))
+    if lunch_meal:
+        used.add(lunch_meal.get("protein", ""))
+    dinner_meal, dinner_err = pick_balanced(dinner_options(menu, lunch_meal), start_date, tomorrow, used)
+    if por_err or pan_err or lunch_err or dinner_err:
+        print("[跳过] 菜单未就绪: %s %s %s %s" % (por_err or "", pan_err or "", lunch_err or "", dinner_err or ""))
         return 0
 
-    message = format_message(porridge, pancake, lunch_meal, tomorrow)
+    message = format_message(porridge, pancake, lunch_meal, tomorrow, dinner_meal, menu)
     if age_summary(menu):
         message += "\n\n" + age_summary(menu)
     if menu.get("feeding_note"):
         message += "\n\n💡 " + menu["feeding_note"]
 
-    # 搭配自检说明：三顿蛋白源
-    proteins = [p.get("protein", "") for p in (porridge, pancake, lunch_meal)]
+    # 早餐主食、配餐、午餐、晚餐的主要蛋白标签
+    proteins = [p.get("protein", "") for p in (porridge, pancake, lunch_meal, dinner_meal)]
     if all(proteins):
         message += "\n\n🥩 本日主要蛋白食材：%s（按菜谱标签）" % "、".join(proteins)
     else:

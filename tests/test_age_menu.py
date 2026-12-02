@@ -1,12 +1,12 @@
 import json
 import sys
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from menu_rules import SECTIONS, age_months, menu_for_date
+from menu_rules import SECTIONS, age_months, menu_for_date, dinner_options
 import send_reminder as local
 import send_reminder_cloud as cloud
 
@@ -54,6 +54,33 @@ class AgeMenuTests(unittest.TestCase):
     def test_legacy_menu_without_birth_date_stays_compatible(self):
         legacy = {"lunch": [{"name": "面"}]}
         self.assertEqual(menu_for_date(legacy, date(2026, 11, 30)), legacy)
+
+    def test_three_meals_times_selection_and_shopping_totals(self):
+        start = date.fromisoformat(self.menu["start_date"])
+        for offset in range(180):
+            day = date(2026, 12, 2) + timedelta(days=offset)
+            menu = menu_for_date(self.menu, day)
+            used = set()
+            meals = []
+            for key in SECTIONS:
+                meal, error = local.pick_balanced(menu[key], start, day, used)
+                self.assertIsNone(error)
+                meals.append(meal)
+                used.add(meal["protein"])
+            dinner, error = local.pick_balanced(dinner_options(menu, meals[-1]), start, day, used)
+            self.assertIsNone(error)
+            self.assertNotEqual(dinner["name"], meals[-1]["name"])
+            self.assertEqual(dinner, cloud.pick_balanced(dinner_options(menu, meals[-1]), start, day, used)[0])
+            meals.append(dinner)
+            for sender in (local, cloud):
+                message = sender.format_message(*meals[:3], day, dinner, menu)
+                for label in ("早餐 08:00–09:00", "午餐 12:00–13:00", "晚餐 17:00–18:00"):
+                    self.assertIn(label, message)
+                for meal in meals:
+                    self.assertIn(meal["name"], message)
+        sample = [{"ingredients": ["大米 80g"]} for _ in range(4)]
+        self.assertEqual(local.aggregate_ingredients(sample), ["  ☐ 大米 320g"])
+        self.assertEqual(cloud.aggregate_ingredients(sample), ["  ☐ 大米 320g"])
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-import { menuForDate, ageSummary } from "./menu_rules.mjs";
+import { menuForDate, ageSummary, mealLabel, dinnerOptions } from "./menu_rules.mjs";
 
 // ============================================================
 // 宝宝辅食提醒 —— Cloudflare Worker（准点版）
@@ -75,29 +75,32 @@ function mealBlock(meal, title) {
   return lines;
 }
 
-function buildMessage(porridge, pancake, lunch, tomorrow) {
+function buildMessage(porridge, pancake, lunch, dinner, tomorrow, menu) {
   const d = fmtDate(tomorrow);
   const lines = [];
   lines.push("🍚 明日辅食提醒（" + d.ym + " " + d.wd + "）");
   lines.push("");
   lines.push("🛒 明日备料清单：");
-  lines.push.apply(lines, aggregate([porridge, pancake, lunch]));
+  lines.push.apply(lines, aggregate([porridge, pancake, lunch, dinner]));
   lines.push("");
   lines.push("🛒 打开可勾选清单：" + LIST_URL);
   lines.push("（若微信打不开，点右上角···→在浏览器中打开，或添加到主屏幕）");
   lines.push("");
   lines.push("— — — —");
   lines.push("");
-  lines.push("🍳 早上");
+  lines.push("🍳 " + mealLabel(menu, "breakfast"));
   lines.push.apply(lines, mealBlock(porridge, "🥣 " + porridge.name));
   lines.push("");
   lines.push("　　┈ 配 ┈");
   lines.push.apply(lines, mealBlock(pancake, "🥞 " + pancake.name));
   lines.push("");
   lines.push("— — — —");
-  lines.push.apply(lines, mealBlock(lunch, "🍽️ 下午 · " + lunch.name));
+  lines.push.apply(lines, mealBlock(lunch, "🍽️ " + mealLabel(menu, "lunch") + " · " + lunch.name));
   lines.push("");
-  const proteins = [porridge, pancake, lunch].map(m => m.protein || "");
+  lines.push("— — — —");
+  lines.push.apply(lines, mealBlock(dinner, "🌙 " + mealLabel(menu, "dinner") + " · " + dinner.name));
+  lines.push("");
+  const proteins = [porridge, pancake, lunch, dinner].map(m => m.protein || "");
   if (proteins.every(Boolean)) {
     lines.push("🥩 本日主要蛋白食材：" + proteins.join("、") + "（按菜谱标签）");
   } else {
@@ -155,9 +158,11 @@ async function run(env) {
   const pancake = pickBalanced(menu.breakfast_pancake, delta, used);
   if (pancake && pancake.protein) used.add(pancake.protein);
   const lunch = pickBalanced(menu.lunch, delta, used);
-  if (!porridge || !pancake || !lunch) return { ok: false, msg: "菜单不完整" };
+  if (lunch && lunch.protein) used.add(lunch.protein);
+  const dinner = pickBalanced(dinnerOptions(menu, lunch), delta, used);
+  if (!porridge || !pancake || !lunch || !dinner) return { ok: false, msg: "菜单不完整" };
 
-  let message = buildMessage(porridge, pancake, lunch, tomorrow);
+  let message = buildMessage(porridge, pancake, lunch, dinner, tomorrow, menu);
   if (ageSummary(menu)) message += "\n\n" + ageSummary(menu);
   if (menu.feeding_note) message += "\n\n💡 " + menu.feeding_note;
   const title = "明日辅食提醒 · " + fmtDate(tomorrow).ym;

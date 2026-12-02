@@ -45,6 +45,12 @@ try {
     }), { TRIGGER_TOKEN: "test-token", WEIXIN_SENDKEYS: "test-key" });
     assert.equal(response.status, 200);
     assert.match(body, new RegExp(`当前轮换${count}道`));
+    for (const label of ["早餐 08:00–09:00", "午餐 12:00–13:00", "晚餐 17:00–18:00"]) {
+      assert.ok(body.includes(label), label);
+    }
+    const lunchName = body.match(/午餐 12:00–13:00 · ([^\n]+)/)[1];
+    const dinnerName = body.match(/晚餐 17:00–18:00 · ([^\n]+)/)[1];
+    assert.notEqual(lunchName, dinnerName);
     const tomorrow = new Date(now + 86400000);
     const eligible = menuForDate(menu, tomorrow);
     for (const key of SECTIONS) {
